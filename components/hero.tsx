@@ -1,78 +1,70 @@
 "use client";
 
-import dynamic from "next/dynamic";
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { scrollProgress } from "@/lib/scroll-progress";
+import ScrollFrames from "./scroll-frames";
 
-const DancerScene = dynamic(() => import("./dancer-scene"), { ssr: false });
-
+/* `from`/`to` — videodakı hərəkətə görə: durur → yerə enir →
+   əl üstündə fırlanır → ayağa qalxır. */
 const BEATS = [
   {
-    word: "hazırlıq",
+    word: "Hazırlıq",
     line: "Yarışa qədər aylarla məşq: zalda, güzgünün qarşısında, hər gün.",
+    from: 0,
+    to: 0.17,
   },
   {
-    word: "parket",
+    word: "Parket",
     line: "Sonra parket. İki dəqiqə, beş hakim və bir çıxış.",
+    from: 0.17,
+    to: 0.38,
   },
   {
-    word: "hakim",
-    line: "Rəqs idmanı ölçülən idmandır — texnika, musiqilik, kompozisiya ayrıca qiymətləndirilir.",
+    word: "Güc",
+    line: "Rəqs idmanı ölçülən idmandır: texnika, musiqilik, kompozisiya ayrıca qiymətləndirilir.",
+    from: 0.38,
+    to: 0.79,
   },
   {
-    word: "komanda",
+    word: "Komanda",
     line: "Ən yaxşılar milli komandaya düşür və Azərbaycanı beynəlxalq turnirlərdə təmsil edir.",
+    from: 0.79,
+    to: 1,
   },
 ];
 
+/** Qonşu mərhələlərin bir-birinə keçid zolağı. */
+const FADE = 0.035;
+
 export default function Hero() {
-  const track = useRef<HTMLDivElement>(null);
-  const words = useRef<(HTMLSpanElement | null)[]>([]);
-  const lines = useRef<(HTMLParagraphElement | null)[]>([]);
-  const ticks = useRef<(HTMLSpanElement | null)[]>([]);
+  const track = useRef<HTMLElement>(null);
+  const beats = useRef<(HTMLDivElement | null)[]>([]);
   const fill = useRef<HTMLSpanElement>(null);
-  const hint = useRef<HTMLDivElement>(null);
-  const counter = useRef<HTMLSpanElement>(null);
+  const hint = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
 
     const paint = (progress: number) => {
-      const position = progress * BEATS.length;
-      let active = 0;
-      let best = -1;
-
-      BEATS.forEach((_, i) => {
-        // triangular window per beat, so neighbours cross-fade
-        const distance = Math.abs(position - (i + 0.5));
-        const weight = Math.max(0, 1 - distance / 0.66);
-        if (weight > best) {
-          best = weight;
-          active = i;
-        }
-        const word = words.current[i];
-        if (word) {
-          word.style.opacity = String(weight * 0.16);
-          word.style.transform = `translate3d(0, ${(1 - weight) * 2.2}rem, 0) scale(${0.96 + weight * 0.04})`;
-        }
-        const line = lines.current[i];
-        if (line) {
-          line.style.opacity = String(weight);
-          line.style.transform = `translate3d(0, ${(1 - weight) * 1.1}rem, 0)`;
-        }
+      scrollProgress.value = progress;
+      BEATS.forEach((beat, i) => {
+        const node = beats.current[i];
+        if (!node) return;
+        const enter =
+          beat.from === 0 ? 1 : (progress - beat.from + FADE) / (FADE * 2);
+        const leave =
+          beat.to === 1 ? 1 : (beat.to - progress + FADE) / (FADE * 2);
+        const weight = Math.max(0, Math.min(1, enter, leave));
+        // keçidin ortasında iki mətn üst-üstə oxunmasın
+        const shown = Math.max(0, weight * 2 - 1);
+        node.style.opacity = String(shown);
+        node.style.transform = `translate3d(0, ${(1 - shown) * (enter < leave ? 1.5 : -1.5)}rem, 0)`;
       });
-
-      ticks.current.forEach((tick, i) => {
-        if (!tick) return;
-        tick.style.transform = `scaleX(${i === active ? 1 : 0.22})`;
-        tick.style.opacity = i === active ? "1" : "0.34";
-      });
-      if (fill.current) fill.current.style.transform = `scaleY(${progress})`;
-      if (counter.current) counter.current.textContent = `${active + 1} / ${BEATS.length}`;
+      if (fill.current) fill.current.style.transform = `scaleX(${progress})`;
       if (hint.current) {
-        hint.current.style.opacity = String(Math.max(0, 1 - progress * 7));
+        hint.current.style.opacity = String(Math.max(0, 1 - progress * 12));
       }
     };
 
@@ -80,105 +72,69 @@ export default function Hero() {
       trigger: track.current,
       start: "top top",
       end: "bottom bottom",
-      onUpdate: (self) => {
-        scrollProgress.value = self.progress;
-        paint(self.progress);
-      },
+      onUpdate: (self) => paint(self.progress),
+      // səhifə ortadan yenilənəndə də düzgün kadr görünsün
+      onRefresh: (self) => paint(self.progress),
     });
 
-    paint(0);
     return () => trigger.kill();
   }, []);
 
   return (
-    <section ref={track} className="relative h-[500vh]" aria-label="Rəqs idmanı">
-      <div className="sticky top-0 h-screen overflow-hidden">
-        {/* night street: lamp pool below, tube glow top right */}
-        <div className="absolute inset-0 bg-void" />
-        <div className="absolute inset-0 bg-[radial-gradient(125%_82%_at_50%_116%,rgba(242,160,61,0.34),transparent_60%)]" />
-        <div className="absolute inset-0 bg-[radial-gradient(68%_48%_at_84%_6%,rgba(91,198,220,0.16),transparent_72%)]" />
+    <section ref={track} className="relative h-[520vh]" aria-label="Rəqs idmanı">
+      <h1 className="sr-only">Azərbaycan Rəqs İdmanı Federasiyası</h1>
 
-        {/* display type sits behind the figure and is occluded by it */}
-        <div className="absolute inset-0 flex items-center justify-center">
-          <div className="relative w-full px-4 text-center">
-            {BEATS.map((beat, i) => (
-              <span
-                key={beat.word}
-                ref={(node) => {
-                  words.current[i] = node;
-                }}
-                aria-hidden="true"
-                className="u-wide absolute left-0 right-0 top-[44%] -translate-y-1/2 block font-extrabold leading-[0.78] text-bone opacity-0 will-change-transform"
-                style={{ fontSize: "clamp(4rem, 13vw, 11rem)" }}
-              >
-                {beat.word}
-              </span>
-            ))}
-          </div>
-        </div>
+      <div className="sticky top-0 h-svh overflow-hidden bg-navy">
+        <ScrollFrames
+          progress={scrollProgress}
+          // üstdən 3.5rem: navi-nin hündürlüyü, video onun altından başlayır
+          className="absolute inset-x-0 bottom-0 h-[calc(100%-3.5rem)] w-full"
+        />
 
-        <div className="absolute inset-0">
-          <DancerScene />
-        </div>
+        {/* scrim: mətn parketin üstündə oxunsun */}
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-3/5 bg-gradient-to-t from-navy via-navy/55 to-transparent" />
 
-        {/* vignette, painted over the render rather than through the composer */}
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(102%_98%_at_50%_42%,transparent_34%,rgba(4,7,13,0.82))]" />
-        {/* scrim so the caption stays readable over the figure's legs */}
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-56 bg-gradient-to-t from-void via-void/75 to-transparent" />
-
-        {/* beat copy */}
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 px-6 pb-10 sm:px-10 sm:pb-14">
-          <div className="mx-auto flex max-w-6xl items-end justify-between gap-8">
-            <div className="relative h-28 flex-1 sm:h-24">
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 px-6 pb-10 text-white sm:px-10">
+          <div className="mx-auto max-w-6xl">
+            {/* bütün mərhələlər eyni xanada üst-üstə durur */}
+            <div className="grid items-end">
               {BEATS.map((beat, i) => (
-                <p
+                <div
                   key={beat.word}
                   ref={(node) => {
-                    lines.current[i] = node;
+                    beats.current[i] = node;
                   }}
-                  className="absolute bottom-0 left-0 max-w-[34ch] text-balance text-base leading-snug text-bone opacity-0 will-change-transform sm:text-xl"
+                  className="col-start-1 row-start-1 will-change-transform"
+                  style={{ opacity: i === 0 ? 1 : 0 }}
                 >
-                  {beat.line}
-                </p>
+                  <p
+                    className="u-wide font-extrabold uppercase leading-[0.9]"
+                    style={{ fontSize: "clamp(2.4rem, 7vw, 5.5rem)" }}
+                  >
+                    {beat.word}
+                    <span className="text-red">.</span>
+                  </p>
+                  <p className="mt-3 max-w-[40ch] text-balance text-base leading-snug text-white/85 sm:text-xl">
+                    {beat.line}
+                  </p>
+                </div>
               ))}
             </div>
-            <div className="shrink-0 pb-1 text-right text-sm text-muted">
-              <div ref={hint} className="hidden sm:block">
-                aşağı sürüşdür
-              </div>
-              <span ref={counter} className="u-num mt-1 block" aria-hidden="true">
-                1 / 4
+
+            <div className="mt-7 flex items-center gap-5">
+              <span className="relative h-1 flex-1 overflow-hidden rounded-full bg-white/20">
+                <span
+                  ref={fill}
+                  className="absolute inset-0 origin-left bg-red"
+                  style={{ transform: "scaleX(0)" }}
+                />
+              </span>
+              <span ref={hint} className="shrink-0 text-sm text-white/75">
+                aşağı sürüşdür ↓
               </span>
             </div>
           </div>
         </div>
-
-        {/* progress rail */}
-        <div
-          className="pointer-events-none absolute right-5 top-1/2 hidden -translate-y-1/2 flex-col gap-3 md:flex"
-          aria-hidden="true"
-        >
-          <span className="relative h-24 w-px overflow-hidden bg-rule">
-            <span
-              ref={fill}
-              className="absolute inset-0 origin-top bg-amber"
-              style={{ transform: "scaleY(0)" }}
-            />
-          </span>
-          <span className="flex flex-col gap-2">
-            {BEATS.map((beat, i) => (
-              <span key={beat.word} className="block h-px w-6 origin-right">
-                <span
-                  ref={(node) => {
-                    ticks.current[i] = node;
-                  }}
-                  className="block h-px w-full origin-right bg-amber transition-none"
-                />
-              </span>
-            ))}
-          </span>
-        </div>
-
       </div>
     </section>
   );

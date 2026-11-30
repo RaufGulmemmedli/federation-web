@@ -58,27 +58,27 @@ const DISCIPLINES = [
 
 export default function Page() {
   return (
-    <main className="bg-void">
-      <header className="fixed inset-x-0 top-0 z-50 bg-gradient-to-b from-void/85 to-transparent">
-        <nav className="mx-auto flex max-w-6xl items-center justify-between gap-6 px-6 py-5 sm:px-10">
+    <main className="bg-paper">
+      <header className="fixed inset-x-0 top-0 z-50 border-b border-rule bg-paper">
+        <nav className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-4 px-4 sm:px-10">
           <a href="#" className="flex items-baseline gap-3">
-            <span className="u-wide text-lg font-bold tracking-tight text-bone">
+            <span className="u-wide text-lg font-extrabold tracking-tight text-navy">
               AZDSF
             </span>
             <span className="hidden text-sm text-muted lg:inline">
               Azərbaycan Rəqs İdmanı Federasiyası
             </span>
           </a>
-          <div className="flex items-center gap-6 text-sm">
-            <a href="#teqvim" className="text-muted hover:text-bone">
+          <div className="flex items-center gap-4 text-sm sm:gap-6">
+            <a href="#teqvim" className="text-muted hover:text-navy">
               Təqvim
             </a>
-            <a href="#intizamlar" className="text-muted hover:text-bone">
+            <a href="#intizamlar" className="text-muted hover:text-navy">
               İntizamlar
             </a>
             <a
               href="#uzv"
-              className="border-b border-amber pb-0.5 text-amber hover:text-bone"
+              className="rounded-full bg-red px-4 py-2 font-medium text-white transition-colors hover:bg-navy"
             >
               Qeydiyyat
             </a>
@@ -89,11 +89,11 @@ export default function Page() {
       <Hero />
 
       {/* what the federation does */}
-      <section className="border-t border-rule bg-void">
+      <section className="bg-paper">
         <div className="mx-auto max-w-6xl px-6 py-24 sm:px-10 sm:py-32">
           <div className="grid gap-x-10 gap-y-8 md:grid-cols-12">
             <h2
-              className="u-wide font-bold leading-[0.95] text-bone md:col-span-6"
+              className="u-wide font-bold leading-[0.95] text-navy md:col-span-6"
               style={{ fontSize: "clamp(2rem, 4.4vw, 3.6rem)" }}
             >
               Federasiya nə edir
@@ -112,7 +112,7 @@ export default function Page() {
                 key={item.term}
                 className="col-span-full grid gap-x-10 gap-y-3 border-t border-rule py-8 md:grid-cols-12"
               >
-                <dt className="u-wide text-xl font-semibold text-bone md:col-span-4">
+                <dt className="u-wide text-xl font-semibold text-navy md:col-span-4">
                   {item.term}
                 </dt>
                 <dd className="max-w-[56ch] leading-relaxed text-muted md:col-span-7 md:col-start-6">
@@ -125,10 +125,10 @@ export default function Page() {
       </section>
 
       {/* competition calendar */}
-      <section id="teqvim" className="scroll-mt-24 bg-ink/40">
+      <section id="teqvim" className="scroll-mt-24 bg-sand">
         <div className="mx-auto max-w-6xl px-6 py-24 sm:px-10 sm:py-28">
           <h2
-            className="u-wide font-bold text-bone"
+            className="u-wide font-bold text-navy"
             style={{ fontSize: "clamp(1.8rem, 3.6vw, 2.9rem)" }}
           >
             Yarış təqvimi
@@ -159,15 +159,15 @@ export default function Page() {
                 {CALENDAR.map((row) => (
                   <tr
                     key={row.join("-")}
-                    className="border-b border-rule transition-colors hover:bg-ink"
+                    className="border-b border-rule transition-colors hover:bg-paper"
                   >
                     <th
                       scope="row"
-                      className="u-num py-5 pr-6 font-normal text-amber"
+                      className="u-num py-5 pr-6 font-semibold text-red"
                     >
                       {row[0]}
                     </th>
-                    <td className="py-5 pr-6 text-bone">{row[1]}</td>
+                    <td className="py-5 pr-6 text-navy">{row[1]}</td>
                     <td className="py-5 pr-6 text-muted">{row[2]}</td>
                     <td className="py-5 pr-6 text-muted">{row[3]}</td>
                     <td className="py-5 text-muted">{row[4]}</td>
@@ -190,11 +190,11 @@ export default function Page() {
       <Breaker />
 
       {/* disciplines */}
-      <section id="intizamlar" className="scroll-mt-24 bg-void">
+      <section id="intizamlar" className="scroll-mt-24 bg-paper">
         <div className="mx-auto max-w-6xl px-6 py-24 sm:px-10 sm:py-28">
           <div className="grid gap-x-10 gap-y-12 md:grid-cols-12">
             <h2
-              className="u-wide font-bold leading-[0.95] text-bone md:col-span-4"
+              className="u-wide font-bold leading-[0.95] text-navy md:col-span-4"
               style={{ fontSize: "clamp(1.8rem, 3.6vw, 2.9rem)" }}
             >
               İntizamlar
@@ -206,7 +206,7 @@ export default function Page() {
                   key={item.term}
                   className="border-t border-rule py-7 last:border-b"
                 >
-                  <dt className="u-wide text-xl font-semibold text-bone">
+                  <dt className="u-wide text-xl font-semibold text-navy">
                     {item.term}
                   </dt>
                   <dd className="mt-2 max-w-[58ch] leading-relaxed text-muted">
@@ -222,16 +222,16 @@ export default function Page() {
       {/* registration */}
       <section
         id="uzv"
-        className="scroll-mt-24 border-t border-rule bg-[radial-gradient(90%_120%_at_50%_120%,rgba(242,160,61,0.16),transparent_62%)]"
+        className="scroll-mt-24 bg-red text-white [&_:focus-visible]:outline-white"
       >
         <div className="mx-auto max-w-6xl px-6 py-28 sm:px-10 sm:py-36">
           <h2
-            className="u-wide max-w-[20ch] font-bold leading-[0.95] text-bone"
+            className="u-wide max-w-[20ch] font-bold leading-[0.95] text-white"
             style={{ fontSize: "clamp(2.2rem, 6vw, 4.6rem)" }}
           >
             Klub və idmançı qeydiyyatı
           </h2>
-          <p className="mt-6 max-w-[52ch] text-lg leading-relaxed text-muted">
+          <p className="mt-6 max-w-[52ch] text-lg leading-relaxed text-white/90">
             Klub qeydiyyatı ildə bir dəfə, yanvarda açılır. İdmançını isə ilin
             istənilən vaxtı start kitabçası ilə qeydiyyata salmaq olar. Sənədlər
             və şərtlər barədə katibliyə yazın.
@@ -239,25 +239,25 @@ export default function Page() {
 
           <a
             href="mailto:info@azdsf.az"
-            className="u-wide mt-10 inline-block bg-amber px-7 py-4 text-xl font-semibold text-void transition-colors hover:bg-bone"
+            className="u-wide mt-10 inline-block rounded-full bg-white px-7 py-4 text-xl font-semibold text-red transition-colors hover:bg-navy hover:text-white"
           >
             info@azdsf.az
           </a>
 
-          <address className="mt-16 grid gap-x-10 gap-y-6 not-italic text-muted md:grid-cols-3">
-            <span className="border-t border-rule pt-4">
+          <address className="mt-16 grid gap-x-10 gap-y-6 not-italic text-white/90 md:grid-cols-3">
+            <span className="border-t border-white/35 pt-4">
               Katiblik
               <br />
-              <a href="tel:+994121234567" className="u-num hover:text-bone">
+              <a href="tel:+994121234567" className="u-num hover:text-white">
                 +994 12 123 45 67
               </a>
             </span>
-            <span className="border-t border-rule pt-4">
+            <span className="border-t border-white/35 pt-4">
               Olimpiya İdman Kompleksi
               <br />
               Bakı, Azərbaycan
             </span>
-            <span className="border-t border-rule pt-4">
+            <span className="border-t border-white/35 pt-4">
               İş saatları
               <br />
               bazar ertəsi — cümə, 09:00 — 18:00
@@ -266,9 +266,9 @@ export default function Page() {
         </div>
       </section>
 
-      <footer className="border-t border-rule">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-6 py-8 text-sm text-muted sm:px-10">
-          <span className="text-bone">
+      <footer className="bg-navy">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-6 py-8 text-sm text-white/65 sm:px-10">
+          <span className="text-white">
             Azərbaycan Rəqs İdmanı Federasiyası
           </span>
           <span className="u-num">2026</span>

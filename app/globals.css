@@ -1,41 +1,41 @@
 @import "tailwindcss";
 
 @theme inline {
-  /* Night-street palette: ink, sodium lamp, fluorescent tube, lit paper */
-  --color-ink: #0e1726;
-  --color-void: #060a12;
-  --color-bone: #e7ecf3;
-  --color-amber: #f2a03d;
-  --color-cyan: #5bc6dc;
-  --color-rule: #1b2740;
-  --color-muted: #8ea0bb;
+  /* Rəqs zalı palitrası (hero videosundan): ağ divar, beton, tünd göy
+     şalvar, qırmızı qalstuk */
+  --color-paper: #f5f1ea;
+  --color-sand: #ebe3d6;
+  --color-navy: #0f1830;
+  --color-red: #c4202e;
+  --color-rule: #d8cdbd;
+  --color-muted: #55596b;
 
   --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
 }
 
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 html {
-  background: var(--color-void);
+  background: var(--color-paper);
   -webkit-text-size-adjust: 100%;
 }
 
 body {
-  background: var(--color-void);
-  color: var(--color-bone);
+  background: var(--color-paper);
+  color: var(--color-navy);
   font-family: var(--font-sans);
   font-synthesis-weight: none;
 }
 
 ::selection {
-  background: var(--color-amber);
-  color: var(--color-void);
+  background: var(--color-red);
+  color: #fff;
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-amber);
+  outline: 2px solid var(--color-red);
   outline-offset: 3px;
   border-radius: 2px;
 }
