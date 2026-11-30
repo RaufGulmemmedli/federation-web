@@ -6,31 +6,37 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { scrollProgress } from "@/lib/scroll-progress";
 import ScrollFrames from "./scroll-frames";
 
-/* `from`/`to` — videodakı hərəkətə görə: durur → yerə enir →
-   əl üstündə fırlanır → ayağa qalxır. */
+/* `from`/`to` — videolardakı hərəkətə görə: durur → yerə enir →
+   əl üstündə fırlanır → (0.5: ikinci video) ringdə duruş → zərbələr. */
 const BEATS = [
   {
     word: "Hazırlıq",
     line: "Yarışa qədər aylarla məşq: zalda, güzgünün qarşısında, hər gün.",
     from: 0,
-    to: 0.17,
+    to: 0.08,
   },
   {
     word: "Parket",
     line: "Sonra parket. İki dəqiqə, beş hakim və bir çıxış.",
-    from: 0.17,
-    to: 0.38,
+    from: 0.08,
+    to: 0.18,
   },
   {
     word: "Güc",
     line: "Rəqs idmanı ölçülən idmandır: texnika, musiqilik, kompozisiya ayrıca qiymətləndirilir.",
-    from: 0.38,
-    to: 0.79,
+    from: 0.18,
+    to: 0.5,
+  },
+  {
+    word: "Xarakter",
+    line: "Meydanda tək texnika bəs etmir: fokus, dözüm və özünə inam lazımdır.",
+    from: 0.5,
+    to: 0.78,
   },
   {
     word: "Komanda",
     line: "Ən yaxşılar milli komandaya düşür və Azərbaycanı beynəlxalq turnirlərdə təmsil edir.",
-    from: 0.79,
+    from: 0.78,
     to: 1,
   },
 ];
@@ -81,7 +87,7 @@ export default function Hero() {
   }, []);
 
   return (
-    <section ref={track} className="relative h-[520vh]" aria-label="Rəqs idmanı">
+    <section ref={track} className="relative h-[1000vh]" aria-label="Rəqs idmanı">
       <h1 className="sr-only">Azərbaycan Rəqs İdmanı Federasiyası</h1>
 
       <div className="sticky top-0 h-svh overflow-hidden bg-navy">

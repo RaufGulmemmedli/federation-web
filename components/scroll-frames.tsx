@@ -9,7 +9,7 @@
 
 import { useEffect, useRef } from "react";
 import { prefersReducedMotion } from "@/lib/scroll-progress";
-import { FRAME_COUNT, frameSrc } from "@/lib/frames";
+import { CUT_AT, DISSOLVE, FRAME_COUNT, frameSrc } from "@/lib/frames";
 
 /** Portret ekranda kadr eninin ən azı bu hissəsi görünür (hərəkət kəsilməsin). */
 const SAFE_WIDTH = 0.66;
@@ -78,10 +78,29 @@ export default function ScrollFrames({
         ? target
         : eased + (target - eased) * (1 - Math.exp(-lambda * dt));
 
-      const index = nearest(Math.round(eased * (FRAME_COUNT - 1)));
-      if (index < 0 || index === drawn) return;
+      // zaman xətti: birinci klip → keçid → ikinci klip
+      const position = Math.round(eased * (FRAME_COUNT + DISSOLVE - 1));
+      const mix = Math.max(0, Math.min(1, (position - CUT_AT + 1) / (DISSOLVE + 1)));
 
-      const image = frames[index];
+      if (mix > 0 && mix < 1) {
+        // keçid: birincinin son kadrı üstünə ikincinin ilk kadrı tədricən gəlir
+        if (position === drawn || !ready(CUT_AT - 1) || !ready(CUT_AT)) return;
+        ctx.clearRect(0, 0, el.width, el.height);
+        paint(frames[CUT_AT - 1], 1);
+        paint(frames[CUT_AT], mix);
+      } else {
+        const index = nearest(mix === 0 ? position : position - DISSOLVE);
+        const key = index < CUT_AT ? index : index + DISSOLVE;
+        if (index < 0 || key === drawn) return;
+        ctx.clearRect(0, 0, el.width, el.height);
+        paint(frames[index], 1);
+        drawn = key;
+        return;
+      }
+      drawn = position;
+    };
+
+    const paint = (image: HTMLImageElement, alpha: number) => {
       const { naturalWidth: w, naturalHeight: h } = image;
       const scale = Math.min(
         Math.max(el.width / w, el.height / h),
@@ -90,7 +109,7 @@ export default function ScrollFrames({
       const dw = w * scale;
       const dh = h * scale;
       const spare = el.height - dh;
-      ctx.clearRect(0, 0, el.width, el.height);
+      ctx.globalAlpha = alpha;
       ctx.drawImage(
         image,
         (el.width - dw) / 2,
@@ -98,7 +117,7 @@ export default function ScrollFrames({
         dw,
         dh,
       );
-      drawn = index;
+      ctx.globalAlpha = 1;
     };
     raf = requestAnimationFrame(tick);
 
