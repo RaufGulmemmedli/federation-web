@@ -2,32 +2,33 @@
 
 /* Scroll ilə idarə olunan kadr ardıcıllığı.
  *
- * Mənbə videoda cəmi bir açar kadr var, ona görə `video.currentTime` ilə
- * sürükləmək ilişir (xüsusən geriyə). Video əvvəlcədən WebP kadrlara
- * ayrılıb və hər scroll mövqeyi üçün hazır şəkil canvas-a çəkilir.
- * `progress` — scroll-progress.ts-dəki `{ value }`, 0→1. */
+ * `video.currentTime` ilə sürükləmək ilişir (xüsusən geriyə), ona görə video
+ * əvvəlcədən WebP kadrlara ayrılıb və hər scroll mövqeyi üçün hazır şəkil
+ * canvas-a çəkilir. `progress` — scroll-progress.ts-dəki `{ value }`, 0→1. */
 
 import { useEffect, useRef } from "react";
 import { prefersReducedMotion } from "@/lib/scroll-progress";
-import { CUT_AT, DISSOLVE, FRAME_COUNT, frameSrc } from "@/lib/frames";
+import { FRAME_COUNT, frameSrc } from "@/lib/frames";
 
 /** Portret ekranda kadr eninin ən azı bu hissəsi görünür (hərəkət kəsilməsin). */
-const SAFE_WIDTH = 0.66;
-/** Hündürlük kəsiləndə artıq hissənin nə qədəri yuxarıdan gedir. */
-const CROP_TOP = 0.25;
+const SAFE_WIDTH = 0.72;
+/** Enli ekranda kadr hündürlüyü ən çox bu qədər böyüdülür (başlar kəsilməsin). */
+const MAX_OVER_HEIGHT = 1.06;
+/** Videonun fon rəngi — kənar boşluqlar bununla əriyir. */
+const EDGE = "10, 10, 11";
 
 /** Kadrın canvas daxilində tutduğu yer (canvas ölçüsü ilə eyni vahiddə). */
-export function frameRect(cw: number, ch: number, w = 1280, h = 720) {
+function frameRect(cw: number, ch: number, w: number, h: number) {
   const scale = Math.min(
     Math.max(cw / w, ch / h),
     cw / (w * SAFE_WIDTH),
+    (ch * MAX_OVER_HEIGHT) / h,
   );
   const width = w * scale;
   const height = h * scale;
-  const spare = ch - height;
   return {
     x: (cw - width) / 2,
-    y: spare < 0 ? spare * CROP_TOP : spare * 0.4,
+    y: (ch - height) / 2,
     width,
     height,
   };
@@ -81,6 +82,42 @@ export default function ScrollFrames({
     observer.observe(el);
     resize();
 
+    /** Kadrın kənarını fona əridir ki, düz xətt görünməsin. */
+    const fade = (x0: number, y0: number, x1: number, y1: number) => {
+      const gradient = ctx.createLinearGradient(x0, y0, x1, y1);
+      gradient.addColorStop(0, `rgba(${EDGE}, 1)`);
+      gradient.addColorStop(1, `rgba(${EDGE}, 0)`);
+      ctx.fillStyle = gradient;
+      ctx.fillRect(
+        Math.min(x0, x1),
+        Math.min(y0, y1),
+        Math.abs(x1 - x0) || el.width,
+        Math.abs(y1 - y0) || el.height,
+      );
+    };
+
+    const draw = (image: HTMLImageElement) => {
+      const r = frameRect(
+        el.width,
+        el.height,
+        image.naturalWidth,
+        image.naturalHeight,
+      );
+      ctx.clearRect(0, 0, el.width, el.height);
+      ctx.drawImage(image, r.x, r.y, r.width, r.height);
+
+      if (r.x > 0.5) {
+        const soft = r.width * 0.1;
+        fade(r.x, 0, r.x + soft, 0);
+        fade(r.x + r.width, 0, r.x + r.width - soft, 0);
+      }
+      if (r.y > 0.5) {
+        const soft = r.height * 0.12;
+        fade(0, r.y, 0, r.y + soft);
+        fade(0, r.y + r.height, 0, r.y + r.height - soft);
+      }
+    };
+
     let eased = progress.value;
     let prev = performance.now();
     let raf = 0;
@@ -95,39 +132,10 @@ export default function ScrollFrames({
         ? target
         : eased + (target - eased) * (1 - Math.exp(-lambda * dt));
 
-      // zaman xətti: birinci klip → keçid → ikinci klip
-      const position = Math.round(eased * (FRAME_COUNT + DISSOLVE - 1));
-      const mix = Math.max(0, Math.min(1, (position - CUT_AT + 1) / (DISSOLVE + 1)));
-
-      if (mix > 0 && mix < 1) {
-        // keçid: birinci video tündləşib itir, sonra ikincisi qaranlıqdan çıxır
-        // (üst-üstə qarışdırsaq iki adam "kabus" kimi görünür)
-        const image = frames[mix < 0.5 ? CUT_AT - 1 : CUT_AT];
-        if (position === drawn || !ready(mix < 0.5 ? CUT_AT - 1 : CUT_AT)) return;
-        ctx.clearRect(0, 0, el.width, el.height);
-        paint(image, Math.abs(1 - mix * 2));
-      } else {
-        const index = nearest(mix === 0 ? position : position - DISSOLVE);
-        const key = index < CUT_AT ? index : index + DISSOLVE;
-        if (index < 0 || key === drawn) return;
-        ctx.clearRect(0, 0, el.width, el.height);
-        paint(frames[index], 1);
-        drawn = key;
-        return;
-      }
-      drawn = position;
-    };
-
-    const paint = (image: HTMLImageElement, alpha: number) => {
-      const r = frameRect(
-        el.width,
-        el.height,
-        image.naturalWidth,
-        image.naturalHeight,
-      );
-      ctx.globalAlpha = alpha;
-      ctx.drawImage(image, r.x, r.y, r.width, r.height);
-      ctx.globalAlpha = 1;
+      const index = nearest(Math.round(eased * (FRAME_COUNT - 1)));
+      if (index < 0 || index === drawn) return;
+      draw(frames[index]);
+      drawn = index;
     };
     raf = requestAnimationFrame(tick);
 

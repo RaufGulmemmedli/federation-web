@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Hero from "@/components/hero";
+import { Federations, Future } from "@/components/home-sections";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -8,7 +9,6 @@ import {
   ShieldCheck,
 } from "@/components/icons";
 import { H2, HEAD, Label, PILL, Status, WRAP, photo } from "@/components/ui";
-import { STATS } from "@/lib/stats";
 
 const PRINCIPLES = [
   {
@@ -26,17 +26,6 @@ const PRINCIPLES = [
     title: "Şəffaf nəticə",
     text: "Protokollar, reytinq cədvəlləri və apellyasiya qərarları açıq dərcdə.",
   },
-];
-
-const FEDERATIONS = [
-  ["ATL", "Atletika Federasiyası", "Yüngül atletika", "1668188697843-ab5b42e9fbd8"],
-  ["ÜZG", "Üzgüçülük Federasiyası", "Su idmanı", "1727579674528-600120447183"],
-  ["BAS", "Basketbol Federasiyası", "Komanda idmanı", "1612151387840-62fb3b521841"],
-  ["BOK", "Boks Federasiyası", "Döyüş idmanı", "1620123567719-1549e260e2ed"],
-  ["GİM", "Gimnastika Federasiyası", "Estetik idman", "1647118961580-0514ff303a25"],
-  ["VEL", "Velosiped Federasiyası", "Velosiped idmanı", "1681295692824-b2e2ec762c52"],
-  ["CÜD", "Cüdo Federasiyası", "Döyüş idmanı", "1529891858519-f18aa4f6a3b0"],
-  ["FUT", "Futbol Federasiyası", "Komanda idmanı", "1511204579483-e5c2b1d69acd"],
 ];
 
 const STEPS = [
@@ -92,15 +81,7 @@ export default function Page() {
     <>
       <Hero />
 
-      {/* mobil: statistika hero-ya sığmır */}
-      <dl className="flex justify-between gap-4 bg-white px-5 py-6 text-ink sm:px-10 lg:hidden">
-        {STATS.map(([value, label]) => (
-          <div key={label} className="flex flex-col-reverse gap-1">
-            <dt className="text-[11px] text-gray">{label}</dt>
-            <dd className="font-display text-2xl font-bold">{value}</dd>
-          </div>
-        ))}
-      </dl>
+      <Federations />
 
       <div
         className="flex h-[52px] items-center gap-[26px] overflow-hidden whitespace-nowrap bg-lime px-6 text-[13px] font-bold tracking-wider text-ink"
@@ -157,54 +138,6 @@ export default function Page() {
         </div>
       </section>
 
-      <section id="federasiyalar" className="scroll-mt-16 bg-white text-ink lg:scroll-mt-[88px]">
-        <div className={`${WRAP} flex flex-col gap-9 py-20 lg:py-24`}>
-          <div className={HEAD}>
-            <div className="flex flex-col gap-[18px]">
-              <Label>48 FEDERASİYA</Label>
-              <h2 className={`${H2} text-[clamp(2rem,3.6vw,2.75rem)] leading-tight`}>
-                Hər idman növü. Bir adres.
-              </h2>
-            </div>
-            <Link href="/federasiyalar" className={PILL}>
-              Bütün federasiyalar
-              <ArrowRight className="size-[15px]" />
-            </Link>
-          </div>
-
-          <ul className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-            {FEDERATIONS.map(([code, name, kind, id]) => (
-              <li
-                key={code}
-                className="relative flex h-64 flex-col justify-end overflow-hidden rounded-[14px] bg-ink2 sm:h-[360px]"
-              >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={photo(id)}
-                  alt=""
-                  loading="lazy"
-                  className="absolute inset-0 h-full w-full object-cover"
-                />
-                <div className="relative flex flex-col gap-2 bg-gradient-to-b from-ink/0 to-ink/95 px-4 pb-5 pt-12 sm:px-5">
-                  <span className="text-[11px] font-bold tracking-[0.15em] text-lime">
-                    {code}
-                  </span>
-                  <h3 className="text-[15px] font-bold leading-tight text-white sm:text-[17px]">
-                    {code === "ATL" ? (
-                      <Link href="/federasiyalar/atletika" className="after:absolute after:inset-0">
-                        {name}
-                      </Link>
-                    ) : (
-                      name
-                    )}
-                  </h3>
-                  <span className="text-xs text-[#a5a5ae]">{kind}</span>
-                </div>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
 
       <section className="bg-ink text-white">
         <div className={`${WRAP} flex flex-col gap-14 py-20 lg:py-[110px]`}>
@@ -376,6 +309,8 @@ export default function Page() {
           </div>
         </div>
       </section>
+
+      <Future />
     </>
   );
 }

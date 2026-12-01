@@ -8,6 +8,8 @@ import "./globals.css";
 const archivo = Archivo({
   subsets: ["latin", "latin-ext"],
   variable: "--font-archivo",
+  axes: ["wdth"],
+  style: ["normal", "italic"],
   display: "swap",
 });
 
