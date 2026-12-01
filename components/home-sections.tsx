@@ -109,7 +109,7 @@ export function Future() {
       />
 
       <div
-        className={`${WRAP} relative flex flex-col justify-between gap-20 pb-10 pt-20 lg:min-h-[max(740px,40vw)] lg:pt-24`}
+        className={`${WRAP} relative flex flex-col justify-between gap-20 pb-10 pt-20 lg:min-h-[max(780px,42vw)] lg:pt-24`}
       >
         <div className="grid items-start gap-12 lg:grid-cols-2">
           <div className="flex flex-col items-start gap-5">
