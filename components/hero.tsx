@@ -89,12 +89,15 @@ export default function Hero() {
 
       // kart vəziyyətində video kartı tam örtsün və mərkəzinə otursun
       const video = frameRect(box.width, box.height);
-      const scale = Math.max(
-        hole.width / video.width,
-        hole.height / video.height,
-      );
-      const tx = x + hole.width / 2 - scale * (video.x + video.width / 2);
-      const ty = y + hole.height / 2 - scale * (video.y + video.height / 2);
+      // geniş ekranda kadrın bir hissəsi canvas-dan kənarda qalır —
+      // yalnız çəkilən hissəni hesaba al
+      const left = Math.max(0, video.x);
+      const top = Math.max(0, video.y);
+      const width = Math.min(box.width, video.x + video.width) - left;
+      const height = Math.min(box.height, video.y + video.height) - top;
+      const scale = Math.max(hole.width / width, hole.height / height);
+      const tx = x + hole.width / 2 - scale * (left + width / 2);
+      const ty = y + hole.height / 2 - scale * (top + height / 2);
       zoom.current.style.transform = `translate3d(${tx * rest}px, ${ty * rest}px, 0) scale(${lerp(scale, 1, open)})`;
 
       const gone = clamp(open * 2.2);
@@ -172,7 +175,7 @@ export default function Hero() {
         </div>
 
         {/* açılış görünüşü */}
-        <div className="absolute inset-0 mx-auto flex max-w-[1440px] flex-col gap-5 px-5 py-6 sm:px-10 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,520px)] lg:items-center lg:gap-16 lg:px-24 lg:py-8">
+        <div className="absolute inset-0 flex flex-col gap-5 px-5 py-6 sm:px-8 lg:grid lg:grid-cols-2 lg:items-center lg:gap-12 lg:px-12 lg:py-8">
           <div ref={copy} className="flex flex-col gap-4 lg:gap-7">
             <p className="flex items-center gap-2.5 text-[11.5px] font-semibold tracking-[0.16em] text-[#c8c8ce]">
               <span className="size-[7px] rounded-full bg-lime" />
@@ -231,7 +234,7 @@ export default function Hero() {
           {/* videonun açılışda tutduğu kart */}
           <div
             ref={slot}
-            className="relative min-h-40 w-full flex-1 lg:h-[min(600px,100%)] lg:flex-none"
+            className="relative min-h-40 w-full flex-1 lg:h-full lg:flex-none"
           >
             <div
               ref={card}
@@ -256,7 +259,7 @@ export default function Hero() {
           className="pointer-events-none absolute inset-0 opacity-0"
         >
           <div className="absolute inset-x-0 bottom-0 h-3/5 bg-gradient-to-t from-ink via-ink/55 to-transparent" />
-          <div className="absolute inset-x-0 bottom-0 mx-auto max-w-[1440px] px-5 pb-10 sm:px-10 lg:px-24">
+          <div className="absolute inset-x-0 bottom-0 px-5 pb-10 sm:px-8 lg:px-12">
             <div className="grid items-end">
               {BEATS.map((beat, i) => (
                 <div

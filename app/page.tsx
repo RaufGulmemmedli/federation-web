@@ -324,7 +324,7 @@ export default function Page() {
                   src={photo(id)}
                   alt=""
                   loading="lazy"
-                  className="h-[210px] w-full rounded-xl object-cover"
+                  className="h-[210px] w-full rounded-xl object-cover xl:h-auto xl:aspect-[16/9]"
                 />
                 <p className="flex items-center gap-2.5">
                   <span className="text-[10.5px] font-bold tracking-[0.13em]">{tag}</span>
@@ -339,35 +339,41 @@ export default function Page() {
       </section>
 
       <section id="qeydiyyat" className="scroll-mt-16 bg-lime text-ink lg:scroll-mt-[88px]">
-        <div className="mx-auto flex max-w-[860px] flex-col items-center gap-[34px] px-5 py-20 text-center lg:py-[110px]">
-          <p className="text-[11.5px] font-bold tracking-[0.18em] text-[#4a5a0e]">
-            FEDERASİYA VƏ KLUBLAR ÜÇÜN
-          </p>
-          <h2 className="font-display text-[clamp(2.1rem,4.4vw,3.5rem)] font-extrabold leading-[1.02] tracking-[-0.036em]">
-            Platformaya qoşul. Bir dəfə qeydiyyat, bütün mövsüm hazır.
-          </h2>
-          <p className="max-w-[600px] text-[15px] leading-[1.55] text-[#3e4a12]">
-            Rəsmi e-poçtunuzu yazın, 24 saat içində qeydiyyat linkini və sənəd
-            siyahısını göndərəcəyik.
-          </p>
-          {/* TODO: göndərmə üçün backend hələ yoxdur */}
-          <div className="flex h-[60px] w-full max-w-[520px] items-center gap-2 rounded-full bg-white py-1.5 pl-6 pr-1.5">
-            <input
-              type="email"
-              aria-label="Rəsmi e-poçt"
-              placeholder="federasiya@azfed.az"
-              className="min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-[#9a9aa4]"
-            />
-            <button
-              type="button"
-              className="h-full rounded-full bg-ink px-[26px] text-[13.5px] font-bold text-white"
-            >
-              Müraciət et
-            </button>
+        <div
+          className={`${WRAP} grid items-center gap-[34px] py-20 lg:grid-cols-2 lg:gap-12 lg:py-[110px]`}
+        >
+          <div className="flex flex-col gap-[34px]">
+            <p className="text-[11.5px] font-bold tracking-[0.18em] text-[#4a5a0e]">
+              FEDERASİYA VƏ KLUBLAR ÜÇÜN
+            </p>
+            <h2 className="font-display text-[clamp(2.1rem,4.4vw,3.5rem)] font-extrabold leading-[1.02] tracking-[-0.036em]">
+              Platformaya qoşul. Bir dəfə qeydiyyat, bütün mövsüm hazır.
+            </h2>
+          </div>
+          <div className="flex flex-col gap-[22px]">
+            <p className="text-[15px] leading-[1.55] text-[#3e4a12]">
+              Rəsmi e-poçtunuzu yazın, 24 saat içində qeydiyyat linkini və sənəd
+              siyahısını göndərəcəyik.
+            </p>
+            {/* TODO: göndərmə üçün backend hələ yoxdur */}
+            <div className="flex h-[60px] w-full items-center gap-2 rounded-full bg-white py-1.5 pl-6 pr-1.5">
+              <input
+                type="email"
+                aria-label="Rəsmi e-poçt"
+                placeholder="federasiya@azfed.az"
+                className="min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-[#9a9aa4]"
+              />
+              <button
+                type="button"
+                className="h-full rounded-full bg-ink px-[26px] text-[13.5px] font-bold text-white"
+              >
+                Müraciət et
+              </button>
           </div>
           <p className="text-xs text-[#5a6a16]">
             Müraciət 3 iş günü içində baxılır · Konfederasiya katibliyi
           </p>
+          </div>
         </div>
       </section>
     </>

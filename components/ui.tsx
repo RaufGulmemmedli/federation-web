@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { Logo } from "./icons";
 
-export const WRAP = "mx-auto max-w-[1440px] px-5 sm:px-10 lg:px-24";
+export const WRAP = "w-full px-5 sm:px-8 lg:px-12";
 export const H2 = "font-display font-bold tracking-[-0.032em]";
 export const PILL =
   "flex items-center gap-2 self-start rounded-full border border-[#c9c9ce] px-[22px] py-3.5 text-[13px] font-semibold text-ink transition-colors hover:border-ink sm:self-auto";
