@@ -1,24 +1,42 @@
 import type { Metadata } from "next";
-import { Archivo } from "next/font/google";
+import { Suspense } from "react";
+import { Archivo, Inter } from "next/font/google";
+import SiteFooter from "@/components/site-footer";
+import SiteHeader from "@/components/site-header";
 import "./globals.css";
 
 const archivo = Archivo({
   subsets: ["latin", "latin-ext"],
-  axes: ["wdth"],
   variable: "--font-archivo",
   display: "swap",
 });
 
+const inter = Inter({
+  subsets: ["latin", "latin-ext"],
+  variable: "--font-inter",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
-  title: "Azərbaycan Rəqs İdmanı Federasiyası",
+  title: {
+    default: "AZFED — Azərbaycan İdman Federasiyaları",
+    template: "%s — AZFED",
+  },
   description:
-    "Rəqs idmanının rəsmi təşkilatı: yarış təqvimi, intizamlar, hakim lisenziyası, klub və idmançı qeydiyyatı.",
+    "48 idman federasiyasını bir platformada birləşdirən rəsmi portal: təqvim, lisenziya, nəticələr və klub qeydiyyatı.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="az" className={`${archivo.variable} antialiased`}>
-      <body>{children}</body>
+    <html lang="az" className={`${archivo.variable} ${inter.variable} antialiased`}>
+      <body>
+        <Suspense>
+          <SiteHeader />
+        </Suspense>
+        {/* üstdəki boşluq: sabit header-in hündürlüyü */}
+        <main className="bg-paper pt-[104px] md:pt-16 lg:pt-[88px]">{children}</main>
+        <SiteFooter />
+      </body>
     </html>
   );
 }

@@ -16,6 +16,23 @@ const SAFE_WIDTH = 0.66;
 /** Hündürlük kəsiləndə artıq hissənin nə qədəri yuxarıdan gedir. */
 const CROP_TOP = 0.25;
 
+/** Kadrın canvas daxilində tutduğu yer (canvas ölçüsü ilə eyni vahiddə). */
+export function frameRect(cw: number, ch: number, w = 1280, h = 720) {
+  const scale = Math.min(
+    Math.max(cw / w, ch / h),
+    cw / (w * SAFE_WIDTH),
+  );
+  const width = w * scale;
+  const height = h * scale;
+  const spare = ch - height;
+  return {
+    x: (cw - width) / 2,
+    y: spare < 0 ? spare * CROP_TOP : spare * 0.4,
+    width,
+    height,
+  };
+}
+
 export default function ScrollFrames({
   progress,
   className,
@@ -83,11 +100,12 @@ export default function ScrollFrames({
       const mix = Math.max(0, Math.min(1, (position - CUT_AT + 1) / (DISSOLVE + 1)));
 
       if (mix > 0 && mix < 1) {
-        // keçid: birincinin son kadrı üstünə ikincinin ilk kadrı tədricən gəlir
-        if (position === drawn || !ready(CUT_AT - 1) || !ready(CUT_AT)) return;
+        // keçid: birinci video tündləşib itir, sonra ikincisi qaranlıqdan çıxır
+        // (üst-üstə qarışdırsaq iki adam "kabus" kimi görünür)
+        const image = frames[mix < 0.5 ? CUT_AT - 1 : CUT_AT];
+        if (position === drawn || !ready(mix < 0.5 ? CUT_AT - 1 : CUT_AT)) return;
         ctx.clearRect(0, 0, el.width, el.height);
-        paint(frames[CUT_AT - 1], 1);
-        paint(frames[CUT_AT], mix);
+        paint(image, Math.abs(1 - mix * 2));
       } else {
         const index = nearest(mix === 0 ? position : position - DISSOLVE);
         const key = index < CUT_AT ? index : index + DISSOLVE;
@@ -101,22 +119,14 @@ export default function ScrollFrames({
     };
 
     const paint = (image: HTMLImageElement, alpha: number) => {
-      const { naturalWidth: w, naturalHeight: h } = image;
-      const scale = Math.min(
-        Math.max(el.width / w, el.height / h),
-        el.width / (w * SAFE_WIDTH),
+      const r = frameRect(
+        el.width,
+        el.height,
+        image.naturalWidth,
+        image.naturalHeight,
       );
-      const dw = w * scale;
-      const dh = h * scale;
-      const spare = el.height - dh;
       ctx.globalAlpha = alpha;
-      ctx.drawImage(
-        image,
-        (el.width - dw) / 2,
-        spare < 0 ? spare * CROP_TOP : spare * 0.4,
-        dw,
-        dh,
-      );
+      ctx.drawImage(image, r.x, r.y, r.width, r.height);
       ctx.globalAlpha = 1;
     };
     raf = requestAnimationFrame(tick);
