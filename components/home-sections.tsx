@@ -105,10 +105,12 @@ export function Future() {
         src="/home/skyline.webp"
         alt=""
         loading="lazy"
-        className="absolute inset-x-0 bottom-0 h-[70%] w-full object-cover object-bottom [mask-image:linear-gradient(to_bottom,transparent,black_55%)]"
+        className="absolute inset-0 h-full w-full object-cover object-[72%_bottom] [mask-image:linear-gradient(to_bottom,transparent,black_18%)] lg:object-bottom"
       />
 
-      <div className={`${WRAP} relative flex flex-col gap-20 pb-10 pt-20 lg:gap-32 lg:pt-24`}>
+      <div
+        className={`${WRAP} relative flex flex-col justify-between gap-20 pb-10 pt-20 lg:min-h-[max(740px,40vw)] lg:pt-24`}
+      >
         <div className="grid items-start gap-12 lg:grid-cols-2">
           <div className="flex flex-col items-start gap-5">
             <Stripe />

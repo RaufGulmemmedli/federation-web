@@ -52,10 +52,12 @@ export default function ScrollFrames({
     if (!el || !ctx) return;
 
     const reduced = prefersReducedMotion();
+    // telefona yüngül kadrlar yetir
+    const small = window.matchMedia("(max-width: 767px)").matches;
     const frames = Array.from({ length: FRAME_COUNT }, (_, i) => {
       const image = new Image();
       image.decoding = "async";
-      image.src = frameSrc(i);
+      image.src = frameSrc(i, small);
       return image;
     });
 
@@ -76,6 +78,7 @@ export default function ScrollFrames({
       const ratio = Math.min(window.devicePixelRatio || 1, 2);
       el.width = Math.round(el.clientWidth * ratio);
       el.height = Math.round(el.clientHeight * ratio);
+      ctx.imageSmoothingQuality = "high"; // ölçü dəyişəndə sıfırlanır
       drawn = -1;
     };
     const observer = new ResizeObserver(resize);
