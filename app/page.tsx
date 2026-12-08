@@ -1,6 +1,8 @@
 import Link from "next/link";
 import Hero from "@/components/hero";
 import { Federations, Future } from "@/components/home-sections";
+import { NewsCard, NewsCredit, NewsUnavailable } from "@/components/news";
+import { getNews } from "@/lib/news";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -8,7 +10,7 @@ import {
   Layers,
   ShieldCheck,
 } from "@/components/icons";
-import { H2, HEAD, Label, PILL, Status, WRAP, photo } from "@/components/ui";
+import { H2, HEAD, Label, PILL, Status, WRAP } from "@/components/ui";
 
 const PRINCIPLES = [
   {
@@ -55,28 +57,9 @@ const TOURNAMENTS = [
   ["11 oktyabr", "Milli komanda seçimi", "Cüdo", "Bakı OİK", "Bağlı"],
 ];
 
-const NEWS = [
-  [
-    "ATLETİKA",
-    "12 yanvar 2026",
-    "Qış Kuboku üçün qeydiyyat açıldı: 14 fevral, Bakı OİK",
-    "1764093369645-0b04338873f8",
-  ],
-  [
-    "CÜDO",
-    "06 yanvar 2026",
-    "U-18 millisi Avropa kubokunda 3 medal qazandı",
-    "1607031767898-5f319512ff1e",
-  ],
-  [
-    "LİSENZİYA",
-    "02 yanvar 2026",
-    "2026 hakim lisenziyaları üçün onlayn imtahan başlayır",
-    "1748112444471-f23d02230f51",
-  ],
-];
+export default async function Page() {
+  const { items: news } = await getNews(3);
 
-export default function Page() {
   return (
     <>
       <Hero />
@@ -240,7 +223,7 @@ export default function Page() {
             <div className="flex flex-col gap-[18px]">
               <Label>XƏBƏRLƏR</Label>
               <h2 className={`${H2} text-[clamp(1.9rem,3.3vw,2.5rem)] leading-tight`}>
-                Federasiyalardan son xəbərlər
+                Son idman xəbərləri
               </h2>
             </div>
             <Link href="/xeberler" className={PILL}>
@@ -249,25 +232,16 @@ export default function Page() {
             </Link>
           </div>
 
-          <div className="grid gap-8 md:grid-cols-3 md:gap-6">
-            {NEWS.map(([tag, date, title, id]) => (
-              <article key={title} className="flex flex-col gap-4">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={photo(id)}
-                  alt=""
-                  loading="lazy"
-                  className="h-[210px] w-full rounded-xl object-cover xl:h-auto xl:aspect-[16/9]"
-                />
-                <p className="flex items-center gap-2.5">
-                  <span className="text-[10.5px] font-bold tracking-[0.13em]">{tag}</span>
-                  <span className="size-[3px] bg-[#b5b5bc]" />
-                  <span className="text-[11.5px] text-[#8a8a94]">{date}</span>
-                </p>
-                <h3 className="text-[19px] font-semibold leading-[1.32]">{title}</h3>
-              </article>
-            ))}
-          </div>
+          {news.length ? (
+            <div className="grid gap-8 md:grid-cols-3 md:gap-6">
+              {news.map((item) => (
+                <NewsCard key={item.id} item={item} />
+              ))}
+            </div>
+          ) : (
+            <NewsUnavailable />
+          )}
+          <NewsCredit />
         </div>
       </section>
 

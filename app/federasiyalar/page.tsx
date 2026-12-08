@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import {
+  Activity,
   ArrowRight,
   ArrowUpRight,
   Bike,
-  ChevronDown,
   CircleDot,
   Dumbbell,
   Goal,
@@ -16,25 +16,61 @@ import {
   Timer,
   Volleyball,
   Waves,
+  Zap,
 } from "@/components/icons";
 import { BTN, Crumb, PAGE_TITLE, WRAP } from "@/components/ui";
 
 export const metadata: Metadata = { title: "Federasiyalar" };
 
-const LIST = [
-  [Timer, "Atletika", "Yüngül atletika", "24", "310", "/federasiyalar/atletika"],
-  [Waves, "Üzgüçülük", "Su idmanı", "19", "286"],
-  [CircleDot, "Basketbol", "Komanda idmanı", "32", "520"],
-  [Swords, "Boks", "Döyüş idmanı", "14", "142"],
-  [Sparkles, "Gimnastika", "Estetik idman", "11", "198"],
-  [Bike, "Velosiped", "Velosiped idmanı", "16", "174"],
-  [Shield, "Cüdo", "Döyüş idmanı", "27", "365"],
-  [Goal, "Futbol", "Komanda idmanı", "48", "1 120"],
-  [Target, "Tennis", "Raket idmanı", "12", "96"],
-  [Volleyball, "Voleybol", "Komanda idmanı", "21", "402"],
-  [Swords, "Qılıncoynatma", "Döyüş idmanı", "8", "74"],
-  [Dumbbell, "Ağır atletika", "Güc idmanı", "9", "88"],
-] as const;
+/* Üçüncü sütun: rəsmi sayt (3 dekabr 2026-da yoxlanılıb). Saytı olmayan,
+   açılmayan və ya hələ hazır olmayanlar boşdur. */
+const LIST: [(p: { className?: string }) => React.ReactNode, string, string?][] = [
+  [Swords, "Azərbaycan Güləş Federasiyası", "https://awf.az/"],
+  [Goal, "Azərbaycan Futbol Federasiyaları Assosiasiyası", "https://www.affa.az/"],
+  [Shield, "Azərbaycan Cüdo Federasiyası", "https://judo.az/"],
+  [Sparkles, "Azərbaycan Gimnastika Federasiyası", "https://agf.az/az/"],
+  [Swords, "Azərbaycan Kikboksinq Federasiyası"],
+  [Waves, "Azərbaycan Su İdmanı Növləri Federasiyası", "https://azwatersports.az/"],
+  [Activity, "Azərbaycan Milli Paralimpiya Komitəsi", "https://paralympic.az/"],
+  [CircleDot, "Azərbaycan Basketbol Federasiyası", "https://aze.basketball/"],
+  [Swords, "Azərbaycan Taekvondo Federasiyası"],
+  [Sparkles, "Azərbaycan Rəqs İdmanı Federasiyası", "https://www.instagram.com/azedancesport/"],
+  [Swords, "Azərbaycan MMA və Qrapplinq Federasiyası"],
+  [Timer, "Azərbaycan Avtomobil Federasiyası", "https://faa.az/"],
+  [Bike, "Azərbaycan Velosiped İdmanı Federasiyası", "https://azvif.az/"],
+  [Swords, "Azərbaycan Boks Federasiyası", "https://abf.az/"],
+  [Volleyball, "Azərbaycan Voleybol Federasiyası", "https://avf.az/"],
+  [Zap, "Azərbaycan Elektron İdman Növləri Federasiyası"],
+  [Swords, "Azərbaycan Kapoeyra Federasiyası", "https://capoeira.az/"],
+  [Goal, "Azərbaycan Minifutbol Federasiyası", "https://minifootball.az/"],
+  [CircleDot, "Azərbaycan Stolüstü Tennis Federasiyası", "https://astf.az/"],
+  [Target, "Azərbaycan Badminton Federasiyası", "https://badmintonazerbaijan.com/az/site/index"],
+  [Timer, "Azərbaycan Atletika Federasiyası", "https://athletics.az/"],
+  [Dumbbell, "Azərbaycan Ağırlıqqaldırma Federasiyası", "https://www.aaaf.az/"],
+  [Shield, "Azərbaycan Şahmat Federasiyası", "https://asf.org.az/az"],
+  [Swords, "Azərbaycan Karate Federasiyası", "https://azkf.az/"],
+  [Activity, "Azərbaycan Atçılıq Federasiyası", "https://araf.az/az"],
+  [Activity, "Azərbaycan Alpinizm Federasiyası"],
+  [Swords, "Azərbaycan Qılıncoynatma Federasiyası", "https://fencing.az/az/"],
+  [Waves, "Azərbaycan Üzgüçülük Federasiyası", "https://asf.az/"],
+  [Activity, "Azərbaycan Triatlon Federasiyası", "https://triathlon.az/"],
+  [Volleyball, "Azərbaycan Həndbol Federasiyası"],
+  [Activity, "Azərbaycan Respublikası Xüsusi Olimpiya Komitəsi", "https://specialolympics.az/"],
+  [Activity, "Azərbaycan Deflimpiya Komitəsi", "https://deflimpiya.az/"],
+  [Swords, "Azərbaycan Savat Federasiyası"],
+  [Target, "Azərbaycan Atıcılıq Federasiyası", "https://aze-shooting.az/"],
+  [CircleDot, "Azərbaycan Bilyard Federasiyası", "https://abif.az/"],
+  [Shield, "Azərbaycan Milli İdman Növləri Assosiasiyası", "https://amina-azif.az/"],
+  [Shield, "Azərbaycan Reqbi Federasiyası", "https://az.rugby.az/"],
+  [Sparkles, "Azərbaycan Qış İdman Növləri Federasiyası", "https://www.wintersports.az/"],
+  [Swords, "Azərbaycan Çin Döyüş Növləri Assosiasiyası", "https://acdna.az/"],
+  [Target, "Azərbaycan Kamandan Oxatma Federasiyası", "https://archery.az/"],
+  [Swords, "Yapon Döyüş Növləri və Mədəniyyəti Assosiasiyası", "https://jmaca.az/az"],
+  [CircleDot, "Azərbaycan Tennis və Padel Federasiyası", "https://aztf.az/"],
+  [Goal, "Azərbaycan Qolf Federasiyası"],
+  [Dumbbell, "Azərbaycan Bodibildinq və Fitnes Federasiyası"],
+  [Swords, "Azərbaycan Sambo Federasiyası", "https://sambo.az/"],
+];
 
 const FILTERS = ["Hamısı", "Olimpiya", "Komanda", "Döyüş", "Su idmanı", "Estetik"];
 
@@ -47,22 +83,14 @@ export default function Page() {
             <Crumb>FEDERASİYALAR</Crumb>
             <h1 className={PAGE_TITLE}>Bütün federasiyalar</h1>
             <p className="max-w-[560px] leading-relaxed text-[#5e5e68]">
-              48 rəsmi federasiya, 12 idman növü. Hər kart federasiyanın
-              profilinə, təqviminə və klub reyestrinə aparır.
+              {LIST.length} federasiya, komitə və assosiasiya. İdman
+              təşkilatlarının tam siyahısı.
             </p>
           </div>
-          <dl className="flex gap-7">
-            {[
-              ["48", "Federasiya"],
-              ["12", "İdman növü"],
-              ["1 240", "Klub"],
-            ].map(([value, label]) => (
-              <div key={label} className="flex flex-col-reverse gap-1">
-                <dt className="text-[11px] font-medium text-[#8a8a94]">{label}</dt>
-                <dd className="font-display text-[32px] font-bold">{value}</dd>
-              </div>
-            ))}
-          </dl>
+          <p className="flex flex-col gap-1">
+            <span className="font-display text-[32px] font-bold">{LIST.length}</span>
+            <span className="text-[11px] font-medium text-[#8a8a94]">Təşkilat</span>
+          </p>
         </div>
       </section>
 
@@ -87,42 +115,39 @@ export default function Page() {
               </span>
             ))}
           </div>
-          <span className="flex items-center gap-2 text-[12.5px] font-semibold lg:ml-auto">
-            Ad (A–Z)
-            <ChevronDown className="size-4" />
-          </span>
         </div>
       </div>
 
       <section className="bg-white">
-        <ul className={`${WRAP} grid gap-5 pb-[88px] pt-12 sm:grid-cols-2 lg:grid-cols-3`}>
-          {LIST.map(([Icon, name, kind, clubs, athletes, ...rest]) => {
-            const href = rest[0];
+        <ul className={`${WRAP} grid gap-5 pb-[88px] pt-12 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4`}>
+          {LIST.map(([Icon, name, href]) => {
             const body = (
               <>
                 <span className="flex items-start justify-between">
                   <span className="flex size-[42px] items-center justify-center rounded-[10px] bg-[#eff7d4]">
                     <Icon className="size-5" />
                   </span>
-                  <ArrowUpRight className="size-[18px] text-[#9c9ca6]" />
+                  {href && (
+                    <ArrowUpRight className="size-[18px] text-[#9c9ca6]" />
+                  )}
                 </span>
-                <h2 className="text-[19px] font-bold">{name} Federasiyası</h2>
-                <span className="text-[12.5px] text-[#7c7c86]">{kind}</span>
-                <span className="mt-auto flex items-center gap-2.5 text-xs font-semibold text-[#4b4b55]">
-                  {clubs} klub
-                  <span className="size-[3px] bg-[#bebec6]" />
-                  {athletes} idmançı
-                </span>
+                <h2 className="mt-auto text-[17px] font-bold leading-snug">{name}</h2>
               </>
             );
             const card =
-              "flex h-full min-h-[240px] flex-col gap-3.5 rounded-[14px] border border-[#e2e2e6] bg-paper p-6";
+              "flex h-full min-h-[160px] flex-col gap-3.5 rounded-[14px] border border-[#e2e2e6] bg-paper p-6";
             return (
               <li key={name}>
                 {href ? (
-                  <Link href={href} className={`${card} transition-colors hover:border-ink`}>
+                  <a
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`${card} transition-colors hover:border-ink`}
+                  >
                     {body}
-                  </Link>
+                    <span className="sr-only">(rəsmi sayt, yeni tabda)</span>
+                  </a>
                 ) : (
                   <div className={card}>{body}</div>
                 )}

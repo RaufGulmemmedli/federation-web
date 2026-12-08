@@ -6,17 +6,17 @@ import { ArrowRight } from "./icons";
 import { WRAP } from "./ui";
 
 const TILES: [string, string, string, string?][] = [
-  ["olimpiya", "Azərbaycan", "Olimpiya Komitəsi"],
-  ["futbol", "Futbol", "Federasiyası"],
-  ["cudo", "Cüdo", "Federasiyası"],
-  ["gules", "Güləş", "Federasiyası"],
-  ["basketbol", "Basketbol", "Federasiyası"],
-  ["voleybol", "Voleybol", "Federasiyası"],
-  ["uzguculuk", "Üzgüçülük", "Federasiyası"],
-  ["atletika", "Atletika", "Federasiyası", "/federasiyalar/atletika"],
-  ["boks", "Boks", "Federasiyası"],
-  ["taekvondo", "Taekvondo", "Federasiyası"],
-  ["tennis", "Tennis", "Federasiyası"],
+  ["olimpiya", "Azərbaycan", "Olimpiya Komitəsi", "https://olympic.az/"],
+  ["futbol", "Futbol", "Federasiyası", "https://www.affa.az/"],
+  ["cudo", "Cüdo", "Federasiyası", "https://judo.az/"],
+  ["gules", "Güləş", "Federasiyası", "https://awf.az/"],
+  ["basketbol", "Basketbol", "Federasiyası", "https://aze.basketball/"],
+  ["voleybol", "Voleybol", "Federasiyası", "https://avf.az/"],
+  ["uzguculuk", "Üzgüçülük", "Federasiyası", "https://asf.az/"],
+  ["atletika", "Atletika", "Federasiyası", "https://athletics.az/"],
+  ["boks", "Boks", "Federasiyası", "https://abf.az/"],
+  ["reqs.svg", "Rəqs İdmanı", "Federasiyası", "https://www.instagram.com/azedancesport/"],
+  ["tennis", "Tennis", "Federasiyası", "https://aztf.az/"],
   ["diger", "Digər", "Federasiyalar"],
 ];
 
@@ -32,7 +32,7 @@ function Icon({ name, className }: { name: string; className: string }) {
   return (
     // eslint-disable-next-line @next/next/no-img-element
     <img
-      src={`/home/icons/${name}.webp`}
+      src={`/home/icons/${name.includes(".") ? name : `${name}.webp`}`}
       alt=""
       loading="lazy"
       className={`object-contain ${className}`}
@@ -81,6 +81,8 @@ export function Federations() {
             <li key={icon}>
               <Link
                 href={href ?? "/federasiyalar"}
+                target={href ? "_blank" : undefined}
+                rel={href ? "noopener noreferrer" : undefined}
                 className={`${CARD} flex h-full min-h-[150px] flex-col items-center justify-center gap-3 px-3 py-6 text-center transition-colors hover:border-lime hover:bg-white/[0.09] lg:min-h-[180px]`}
               >
                 <Icon name={icon} className="h-14 w-[86px]" />
