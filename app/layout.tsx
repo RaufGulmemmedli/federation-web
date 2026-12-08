@@ -21,8 +21,8 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   title: {
-    default: "AZFED — Azərbaycan İdman Federasiyaları",
-    template: "%s — AZFED",
+    default: "Federations — Federations",
+    template: "%s — Federations",
   },
   description:
     "48 idman federasiyasını bir platformada birləşdirən rəsmi portal: təqvim, lisenziya, nəticələr və klub qeydiyyatı.",

@@ -53,7 +53,7 @@ export default function Page() {
           </h1>
           <div className="flex flex-col gap-8 pt-4 md:flex-row md:items-end md:justify-between md:gap-16">
             <p className="max-w-[620px] leading-relaxed text-[#5e5e68]">
-              AZFED — Azərbaycan İdman Federasiyaları Konfederasiyası. 2016-cı
+              Federations — Azərbaycan İdman Federasiyaları Konfederasiyası. 2016-cı
               ildə 9 federasiya ilə başlayan birlik bu gün 48 federasiyanı, 1 240
               klubu və 6 240 lisenziyalı idmançını əhatə edir.
             </p>

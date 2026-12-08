@@ -122,7 +122,7 @@ export function Future() {
               Gələcəyi Burada!
             </h2>
             <p className="max-w-[440px] text-base leading-relaxed text-[#e2e2e6] lg:text-lg">
-              AZFED — bütün federasiyalar, idman yenilikləri və daha çox
+              Federations — bütün federasiyalar, idman yenilikləri və daha çox
               məlumat üçün vahid platforma.
             </p>
             <Link

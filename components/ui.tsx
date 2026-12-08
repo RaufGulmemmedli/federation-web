@@ -53,7 +53,7 @@ export function Brand() {
       <Logo className="size-9 lg:size-[42px]" />
       <span className="flex flex-col gap-0.5">
         <span className="font-display text-[19px] font-extrabold leading-none tracking-wide text-white">
-          Federasiya.az
+          Federations
         </span>
         <span className="text-[9px] font-semibold tracking-[0.16em] text-gray">
           İDMAN FEDERASİYALARI

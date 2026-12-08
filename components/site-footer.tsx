@@ -75,7 +75,7 @@ export default function SiteFooter() {
 
         <div className="flex flex-col gap-5 border-t border-line-dark pt-9 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-xs text-[#6e6e78]">
-            © 2026 AZFED — Azərbaycan İdman Federasiyaları Konfederasiyası
+            © 2026 Federations — Azərbaycan İdman Federasiyaları Konfederasiyası
           </p>
           <div className="flex gap-2.5">
             {[Instagram, Facebook, Youtube, Send].map((Icon, i) => (

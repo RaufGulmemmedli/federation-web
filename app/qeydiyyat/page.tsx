@@ -71,7 +71,7 @@ export default function Page() {
               <h2 className="text-[10.5px] font-bold tracking-[0.13em] text-[#8a8a94]">KATİBLİK</h2>
               <a href="tel:+994121234567" className="text-lg font-bold">+994 12 123 45 67</a>
               <p className="text-[12.5px] text-[#6e6e78]">
-                <a href="mailto:qeydiyyat@azfed.az">qeydiyyat@azfed.az</a> ·
+                <a href="mailto:qeydiyyat@federations.az">qeydiyyat@federations.az</a> ·
                 bazar ertəsi–cümə, 09:00–18:00
               </p>
             </div>

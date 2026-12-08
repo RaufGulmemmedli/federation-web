@@ -72,7 +72,7 @@ export default async function Page() {
       >
         {Array.from({ length: 12 }, (_, i) => (
           <span key={i} className="flex items-center gap-[26px]">
-            AZFED · 2026 SEZONU
+            Federations · 2026 SEZONU
             <span className="size-[5px] rounded-full bg-[#7c9612]" />
           </span>
         ))}
@@ -89,7 +89,7 @@ export default async function Page() {
             </div>
             <div className="flex flex-col gap-[18px] lg:w-[440px]">
               <p className="text-[15px] leading-[1.62] text-[#5e5e68]">
-                AZFED ölkədəki bütün idman federasiyalarını bir standart altında
+                Federations ölkədəki bütün idman federasiyalarını bir standart altında
                 birləşdirir. Hər federasiya öz idarə heyəti, təqvimi və reytinqi
                 ilə müstəqildir.
               </p>
@@ -267,7 +267,7 @@ export default async function Page() {
               <input
                 type="email"
                 aria-label="Rəsmi e-poçt"
-                placeholder="federasiya@azfed.az"
+                placeholder="federasiya@federations.az"
                 className="min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-[#9a9aa4]"
               />
               <button
